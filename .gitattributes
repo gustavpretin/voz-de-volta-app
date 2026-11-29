@@ -1,0 +1,6 @@
+# Fim de linha LF em tudo (o PowerShell do Windows e o Edge leem sem problema).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.ico binary

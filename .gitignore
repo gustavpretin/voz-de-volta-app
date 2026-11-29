@@ -1,0 +1,23 @@
+# Dados pessoais de quem usa o app (perfil, voz, frases, vocabulário, guia da família).
+# Ficam só no computador da pessoa. Modelo em exemplo-pessoal/.
+pessoal/
+
+# Atalhos apontam para a pasta de cada computador; cada um cria o seu com criar-atalho.ps1.
+*.lnk
+
+# Windows e OneDrive
+desktop.ini
+Thumbs.db
+
+# Rascunhos dos conceitos de logo (pranchas de comparacao). So a logo escolhida vai para o repositorio.
+marca/conceitos/
+
+# Configuracao local do Claude Code (servidor de teste).
+.claude/
+
+# O instalador montado (.exe) vai para as Releases do GitHub, nao para o repositorio.
+instalador/saida/
+
+# Bancada de medicao: bibliotecas baixadas e resultados das medicoes ficam so no computador.
+bancada/vendor/
+bancada/resultados/

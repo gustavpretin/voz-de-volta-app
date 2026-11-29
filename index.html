@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voz de Volta</title>
+  <link rel="icon" href="marca/voz-de-volta.ico">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- Tela principal -->
+  <div id="app">
+    <aside id="lateral">
+      <button id="btnVistaTeclado" class="alvo controle ativo" data-alvo tabindex="-1">
+        <span class="icone">⌨</span><span class="rotulo">Teclado</span>
+      </button>
+      <button id="btnVistaFrases" class="alvo controle" data-alvo tabindex="-1">
+        <span class="icone">💬</span><span class="rotulo">Frases</span>
+      </button>
+      <button id="btnVistaHistorico" class="alvo controle" data-alvo tabindex="-1">
+        <span class="icone">🕘</span><span class="rotulo">Já falei</span>
+      </button>
+      <button id="btnChamar" class="alvo chamar" data-alvo data-mesmo-pausado tabindex="-1">
+        <span class="icone">🔔</span><span class="rotulo">Chamar</span>
+      </button>
+      <button id="btnPausar" class="alvo controle" data-alvo data-mesmo-pausado tabindex="-1">
+        <span class="icone">⏸</span><span class="rotulo">Pausar olhar</span>
+      </button>
+      <button id="btnConfig" class="alvo controle" data-alvo tabindex="-1">
+        <span class="icone">⚙</span><span class="rotulo">Ajustes</span>
+      </button>
+      <div id="statusOlhar" class="status-olhar oculto"><span class="ponto"></span><span class="texto"></span></div>
+      <div id="status" class="status"></div>
+    </aside>
+
+    <main id="principal">
+      <section id="barra">
+        <button id="btnFalar" class="alvo falar" data-alvo tabindex="-1">
+          <span class="icone">🔊</span><span class="rotulo">Falar</span>
+        </button>
+        <div id="mensagem" class="vazia" aria-live="polite"><span id="textoMensagem"></span><span class="cursor"></span></div>
+        <button id="btnApagarPalavra" class="alvo controle" data-alvo tabindex="-1">
+          <span class="icone">⌫</span><span class="rotulo">Apagar palavra</span>
+        </button>
+        <button id="btnLimpar" class="alvo controle" data-alvo tabindex="-1">
+          <span class="icone">✖</span><span class="rotulo">Limpar</span>
+        </button>
+        <button id="btnDesfazer" class="alvo controle" data-alvo tabindex="-1">
+          <span class="icone">↶</span><span class="rotulo">Desfazer</span>
+        </button>
+      </section>
+      <section id="previsoes"></section>
+      <section id="teclado"></section>
+      <section id="frases" class="oculto">
+        <div id="frasesTopo"></div>
+        <div id="frasesGrade"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Tela de abertura -->
+  <div id="inicio" class="camada">
+    <div class="marca">
+      <img src="marca/voz-de-volta-icone.svg" alt="">
+      <h1>Voz de Volta</h1>
+    </div>
+    <button id="btnComecar" class="alvo" data-alvo tabindex="-1">Começar</button>
+    <p>Olhe para o botão ou clique nele para começar.</p>
+  </div>
+
+  <!-- Ajustes (feitos com mouse ou toque por quem cuida) -->
+  <div id="config" class="camada oculto" role="dialog" aria-label="Ajustes">
+    <header class="config-cabecalho">
+      <h2>Ajustes</h2>
+      <button id="btnFecharConfig" class="alvo controle" data-alvo tabindex="-1">✕ Fechar ajustes</button>
+    </header>
+
+    <div class="config-corpo">
+      <section>
+        <h3>Voz da pessoa (ElevenLabs)</h3>
+        <label class="campo">Chave da API
+          <input type="password" id="cfgChave" autocomplete="off" spellcheck="false" placeholder="Cole aqui a chave do ElevenLabs">
+          <button id="btnConectar" class="botao primario">Conectar</button>
+        </label>
+        <p id="infoConta" class="info"></p>
+        <p class="nota">Cole a chave do ElevenLabs: o app conecta sozinho e mostra as vozes da conta para escolher a voz da pessoa (se o perfil pessoal já traz a voz, ela vem escolhida). A chave fica guardada só neste computador. Crie em elevenlabs.io → Developers → API Keys. O mais simples é desligar "Restrict key". Se deixar restrita, libere Text to Speech e, se der, Voices (Read) e User (Read).</p>
+        <label class="campo">Voz
+          <select id="cfgVoz"><option value="">— conecte para listar as vozes —</option></select>
+          <span></span>
+        </label>
+        <label class="campo">Modelo
+          <select data-cfg="modelo">
+            <option value="eleven_flash_v2_5">Rápido (Flash v2.5)</option>
+            <option value="eleven_multilingual_v2">Mais natural (Multilingual v2)</option>
+            <option value="eleven_v3">Expressivo (v3)</option>
+          </select>
+          <span></span>
+        </label>
+        <label class="campo">Velocidade
+          <input type="range" data-cfg="velocidade" min="0.7" max="1.2" step="0.05">
+          <output></output>
+        </label>
+        <label class="campo">Estabilidade
+          <input type="range" data-cfg="estabilidade" min="0" max="1" step="0.05">
+          <output></output>
+        </label>
+        <label class="campo">Semelhança
+          <input type="range" data-cfg="similaridade" min="0" max="1" step="0.05">
+          <output></output>
+        </label>
+        <div class="campo">Testar
+          <input type="text" id="cfgFraseTeste" value="Olá! Esta é a minha voz.">
+          <button id="btnTestarVoz" class="botao">Ouvir</button>
+        </div>
+        <p id="infoTeste" class="info"></p>
+
+        <h3 class="espaco-topo">Voz reserva (sem internet)</h3>
+        <label class="campo">Voz do Windows
+          <select id="cfgReserva"></select>
+          <button id="btnTestarReserva" class="botao">Ouvir</button>
+        </label>
+        <p class="nota">Usada automaticamente se o ElevenLabs não responder, para a pessoa nunca ficar sem falar.</p>
+      </section>
+
+      <section>
+        <h3>Olhar</h3>
+        <label class="campo">Como a pessoa aponta
+          <select data-cfg="entrada">
+            <option value="olhar">Olhar (rastreador Tobii)</option>
+            <option value="cursor">Mouse de cabeça (Colibri e outros), mouse ou toque</option>
+          </select>
+          <span></span>
+        </label>
+        <label class="campo">Como selecionar
+          <select data-cfg="modoSelecao">
+            <option value="fixacao">Parar no botão: olhar ou cursor (o app seleciona)</option>
+            <option value="clique">Clique (Gaze Point, Colibri, mouse ou toque)</option>
+          </select>
+          <span></span>
+        </label>
+        <label class="campo">Tempo fixando
+          <input type="range" data-cfg="tempoFixacao" min="300" max="3000" step="50">
+          <output></output>
+        </label>
+        <label class="campo">Espera ao trocar de tela
+          <input type="range" data-cfg="esperaTrocaPagina" min="0" max="2000" step="50">
+          <output></output>
+        </label>
+        <label class="campo marcar"><input type="checkbox" data-cfg="repetir"> Repetir a tecla se continuar olhando (para letras dobradas)</label>
+        <label class="campo marcar"><input type="checkbox" data-cfg="pausarCursorParado"> Não selecionar quando o cursor ficar parado (olhar fora da tela)</label>
+        <label class="campo marcar"><input type="checkbox" data-cfg="puxarBordas"> Nas teclas da borda da tela, puxar a letra para a borda (o olhar vai mais para o canto e o rastreador acerta melhor)</label>
+        <label class="campo marcar"><input type="checkbox" data-cfg="somSelecao"> Som curto ao selecionar</label>
+        <label class="campo marcar"><input type="checkbox" data-cfg="mostrarCursor"> Mostrar o cursor do mouse</label>
+        <p class="nota" id="infoRastreador"></p>
+        <p class="nota">Com o Tobii Eye Tracker 5: o atalho Voz de Volta já liga o olhar sozinho. O ponto colorido na barra lateral mostra o estado: verde quando o olhar está funcionando, amarelo quando o rastreador não vê os olhos, vermelho quando o rastreador está desligado. Ao mexer no mouse ou no teclado, o olhar espera 2,5 segundos.</p>
+        <p class="nota">Com mouse de cabeça (Colibri, Camera Mouse, Enable Viacam) ou outro jeito de mover o cursor: escolha "Mouse de cabeça" acima, para o app não esperar o rastreador de olhos. Se o programa do mouse de cabeça já clica sozinho quando o cursor para, escolha "Clique" em "Como selecionar", senão o botão é escolhido duas vezes.</p>
+
+        <h3 class="espaco-topo">Mensagem e aparência</h3>
+        <label class="campo marcar"><input type="checkbox" data-cfg="limparAposFalar"> Depois de falar, começar mensagem nova na próxima letra</label>
+        <label class="campo marcar"><input type="checkbox" data-cfg="voltarAposAcento"> Voltar às letras depois de escolher um acento</label>
+        <label class="campo">Tamanho do texto
+          <input type="range" data-cfg="tamanhoMensagem" min="0.7" max="1.6" step="0.05">
+          <output></output>
+        </label>
+        <label class="campo">Tamanho das letras nas teclas
+          <input type="range" data-cfg="tamanhoTeclas" min="0.7" max="1.4" step="0.05">
+          <output></output>
+        </label>
+        <label class="campo marcar"><input type="checkbox" data-cfg="temaEscuro"> Tema escuro</label>
+      </section>
+
+      <section class="largo">
+        <h3>Frases rápidas</h3>
+        <label class="campo">Ao escolher frase
+          <select data-cfg="fraseAcao">
+            <option value="falar">Falar na hora</option>
+            <option value="mensagem">Colocar na mensagem (a pessoa fala depois)</option>
+          </select>
+          <span></span>
+        </label>
+        <div class="campo">Categoria
+          <select id="cfgCategoria"></select>
+          <button id="btnRenomearCategoria" class="botao">Renomear</button>
+        </div>
+        <div class="botoes">
+          <button id="btnNovaCategoria" class="botao">Nova categoria</button>
+          <button id="btnApagarCategoria" class="botao">Apagar esta categoria</button>
+        </div>
+        <ol id="listaFrases" class="lista-frases"></ol>
+        <div class="campo">Nova frase
+          <input type="text" id="cfgNovaFrase" placeholder="Ex.: Quero ver as fotos da família">
+          <button id="btnAdicionarFrase" class="botao primario">Adicionar</button>
+        </div>
+        <div class="botoes">
+          <button id="btnPrepararAudios" class="botao">Preparar áudios desta categoria na voz da pessoa</button>
+          <button id="btnRestaurarFrases" class="botao">Voltar às frases padrão</button>
+        </div>
+        <p id="infoFrases" class="info"></p>
+        <p class="nota">"Preparar áudios" gera de uma vez todas as frases da categoria na voz da pessoa. Assim elas tocam na hora e também sem internet. Gasta créditos do ElevenLabs só na primeira vez (e de novo se você mudar a voz, o modelo ou a velocidade).</p>
+
+        <h3 class="espaco-topo">Botão Chamar</h3>
+        <label class="campo">Frase
+          <input type="text" data-cfg="fraseChamar">
+          <button id="btnTestarChamar" class="botao">Testar</button>
+        </label>
+        <label class="campo marcar"><input type="checkbox" data-cfg="alarmeChamar"> Tocar um alarme antes da frase</label>
+        <p class="nota">O botão Chamar funciona mesmo com o olhar pausado.</p>
+
+        <h3 class="espaco-topo">Histórico</h3>
+        <p id="infoHistorico" class="info"></p>
+        <div class="botoes">
+          <button id="btnApagarHistorico" class="botao">Apagar histórico</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>Dados</h3>
+        <p id="infoAudios" class="info"></p>
+        <div class="botoes">
+          <button id="btnLimparAudios" class="botao">Apagar áudios guardados</button>
+          <button id="btnEsquecerPalavras" class="botao">Esquecer palavras aprendidas</button>
+        </div>
+        <p class="nota">Cada frase falada na voz da pessoa fica guardada aqui. Repetir uma frase é instantâneo e não gasta créditos.</p>
+        <div class="botoes">
+          <button id="btnSair" class="botao">Fechar o Voz de Volta</button>
+        </div>
+      </section>
+
+      <!-- Sobre: o único lugar do app onde a doação aparece. -->
+      <section id="sobre">
+        <h3>Sobre</h3>
+        <div class="sobre-topo">
+          <img src="marca/voz-de-volta-icone.svg" alt="">
+          <div>
+            <p class="sobre-nome">Voz de Volta</p>
+            <p class="info">Versão <span id="sobreVersao"></span> · um projeto da Zeliane</p>
+          </div>
+        </div>
+        <p class="nota">App gratuito de comunicação alternativa: a pessoa escreve ou escolhe uma frase, e o app fala com a própria voz de quem usa. É tecnologia assistiva de comunicação. Não é aparelho médico e não faz diagnóstico nem tratamento.</p>
+        <p class="nota">Site: <a id="sobreSite" target="_blank" rel="noopener"></a><span id="sobreSiteFalta">em breve</span></p>
+
+        <h3 class="espaco-topo">Apoie o projeto</h3>
+        <p class="nota">Quer ajudar a manter e atualizar o app? Doe qualquer valor por Pix.</p>
+        <p id="sobrePixFalta" class="reservado">Pix em breve</p>
+        <div id="sobrePix" class="sobre-pix oculto">
+          <img id="sobrePixQr" alt="QR Code do Pix da Zeliane">
+          <div>
+            <p class="info">Titular: <strong id="sobrePixTitular"></strong></p>
+            <p class="info">Pix copia e cola:</p>
+            <div class="campo sobre-codigo">
+              <input type="text" id="sobrePixCodigo" readonly aria-label="Código Pix copia e cola">
+              <button id="btnCopiarPix" class="botao">Copiar</button>
+            </div>
+            <p id="infoPix" class="info"></p>
+          </div>
+        </div>
+
+        <h3 class="espaco-topo">Licença e créditos</h3>
+        <p class="nota">Software livre, licença MIT: qualquer pessoa pode usar, copiar e modificar. © 2026 <span id="sobreTitular"></span>.</p>
+        <p class="nota">ElevenLabs, Tobii, Microsoft Edge e Windows são marcas dos seus donos. O Voz de Volta não é ligado a essas empresas nem é recomendado por elas.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Aviso quando o rastreador de olhos não está funcionando ou não vê os olhos -->
+  <div id="avisoOlhar" class="aviso-olhar oculto" role="status"></div>
+
+  <!-- Perfil pessoal (pasta pessoal/, fica só neste computador; modelo em exemplo-pessoal/).
+       Sem ela, o app usa o padrão geral. Cada arquivo de lá troca o equivalente geral. -->
+  <script src="pessoal/perfil.js"></script>
+  <script src="js/armazenamento.js"></script>
+  <script src="js/ponte.js"></script>
+  <script src="js/palavras.js"></script>
+  <script src="pessoal/palavras.js"></script>
+  <script src="js/bigramas.js"></script>
+  <script src="pessoal/bigramas.js"></script>
+  <script src="js/olhar.js"></script>
+  <script src="js/bordas.js"></script>
+  <script src="js/previsao.js"></script>
+  <script src="js/voz.js"></script>
+  <script src="js/teclado.js"></script>
+  <script src="js/frases.js"></script>
+  <script src="js/configuracoes.js"></script>
+  <script src="js/sobre.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

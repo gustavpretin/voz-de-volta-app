@@ -1,0 +1,33 @@
+# Palavras gerais do dia a dia e de cuidado.
+# Entram no fim do vocabulario pessoal, nesta ordem, depois das palavras da pessoa.
+# Usado por ferramentas\gerar-palavras.ps1. Linhas com # sao comentario.
+isto elas nosso ao à aos às pelo pela podia temos ama obrigado desculpe olá talvez
+estive cansado deitada sentada descansar beber ligar desligar fechar chamar trazer mudar coçar ajudar ouvir ler
+escrever rezar respirar televisão tv luz ventilador cadeira travesseiro cobertor lençol posição barriga costas perna pernas
+braços pés mãos pescoço ombro ombros garganta olhos nariz ouvido peito estômago pele dente dentes joelho
+fralda suco chá fruta sopa médico médica enfermeira enfermeiro fisioterapia fisioterapeuta fono fonoaudióloga cuidadora cuidador hospital
+exame consulta pressão febre tosse catarro aspirar aspiração oxigênio coceira enjoo enjoada vômito tontura formigamento câimbra
+incomodando incômodo apertado apertando machucando ardendo queimando dormente inchado inchada molhado suada nervosa ansiosa triste alegre
+preocupada assustada saudades beijos abraço carinho marido esposa filhos filhas irmão irmã avó avô neto neta
+netos família amiga vizinho vizinha senhor senhora bastante pequeno pequena devagar rápido rápida alto alta baixo
+baixa forte fraca fraco gelada gelado morno morna dói doendo doeu sente sentir entendo entende entendi
+lembra esqueci penso pensa pensei acredito prefiro daí pras pros num numa dum duma ótima legal
+maravilhoso maravilhosa importante pronta sozinha sozinho junto juntos aberto aberta fechado fechada ligado ligada desligado desligada
+limpo limpa sujo suja errado errada certa cheia cheio vazia vazio nova velha possível impossível diferente
+longe cedo minuto minutos domingo segunda terça quarta quinta sexta sábado jantar lanche sala cozinha quintal
+igreja telefone computador óculos rádio novela jogo futebol programa notícia jornal livro fotos mensagem whatsapp ligação
+internet senha camisa camiseta calça meias sapato chinelo unha unhas creme hidratante perfume escova pente toalha
+sabonete xampu prato copo garfo colher faca canudo mesa sofá chave controle volume canal parabéns saúde
+graças amém caramba mentira criança crianças problema problemas ideia motivo fim começo noites semanas assunto pergunta
+resposta cidade bairro cuidado atenção tristeza sorte esperança força feito dou deixe olhe chama chame liga
+ligue desliga desligue abre abra fecha feche traz traga leva leve pegue põe coloca coloque tire
+ajude espera espere venha volta volte saia entra entre come bebe bebi dorme dormi deita sento
+levanta lembrar pensar muda mude vire coça arruma arrume limpar lave assisto ouço escuta escutar leio
+escrevo descansa respiro terminar termina acabar continua continuar pare pedir peço pediu perguntar responder explicar explica
+mostra mostre procurar procura achar encontrar encontra perder perdi ganhar pagar paga compra compre usa uso
+trocar troque mexer mexe cuidar cuida cuide visitar visita receber mandar manda mande rir sorrir cantar
+andar caminhar passear viajar morar mora conhecer conhece acreditar confiar confio preferir precisava devia deve devo
+tento tenta aprender esquecer cansar cansei incomodar incomoda doer melhorar melhorou piorar piorou acontecer aconteceu acontecendo
+gostei gostaria adoro queremos podemos precisamos pude sendo teve tivemos fomos foram ficamos vieram voltou algum
+nenhuma tanta tantos quantos quanta quais porquê enquanto contudo apenas contra durante direita esquerda primeira último
+última próxima seis sete oito nove dez

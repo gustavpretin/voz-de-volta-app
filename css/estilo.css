@@ -1,0 +1,434 @@
+/* Voz de Volta — estilos
+   Alvos grandes, alto contraste e retorno visual claro para quem usa o olhar. */
+
+:root {
+  --fundo: #e8edf2;
+  --painel: #f7f9fb;
+  --tecla: #ffffff;
+  --texto: #17202b;
+  --suave: #5b6776;
+  --borda: #cdd6e0;
+  --mira: #1f6feb;
+  --encher: rgba(31, 111, 235, 0.28);
+  --falar: #15803d;
+  --parar: #b91c1c;
+  --controle: #e2e8f0;
+  --sugestao: #dbeafe;
+  --espaco: #f1f5f9;
+  --aviso: #9a3412;
+  --destaque: #fde68a;
+  --destaque-texto: #422006;
+  --fonte-msg: 1;
+  --fonte-tecla: 1;   /* Ajustes → "Tamanho das letras nas teclas" */
+  --gap: 0.6vh;
+  --raio: 1.4vh;
+  /* Quanto a letra das teclas da borda fica afastada da beirada (com "puxar para a borda") */
+  --puxar-x: 1.2vw;
+  --puxar-y: 1.6vh;
+}
+
+body.escuro {
+  --fundo: #0f141a;
+  --painel: #161d26;
+  --tecla: #1e2732;
+  --texto: #eef2f6;
+  --suave: #9aa6b4;
+  --borda: #2c3846;
+  --mira: #58a6ff;
+  --encher: rgba(88, 166, 255, 0.30);
+  --controle: #243040;
+  --sugestao: #1b3350;
+  --espaco: #1a222c;
+  --aviso: #fdba74;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body.sem-cursor, body.sem-cursor * { cursor: none !important; }
+button { font: inherit; color: inherit; }
+
+/* ---------- Estrutura ----------
+   Sem margem em volta: as teclas da borda vão até a beirada da tela. O rastreador de
+   olhos erra mais perto das bordas, e quando o olhar passa um pouco da tela a ponte
+   deixa o cursor na beirada; assim, a beirada ainda é a tecla. */
+#app {
+  display: grid;
+  grid-template-columns: minmax(96px, 9vw) 1fr;
+  gap: var(--gap);
+  height: 100vh;
+  padding: 0;
+}
+#lateral {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr) auto auto;
+  gap: var(--gap);
+  min-height: 0;
+}
+#principal {
+  display: grid;
+  grid-template-rows: 16vh 11vh 1fr;
+  gap: var(--gap);
+  min-height: 0;
+  min-width: 0;
+}
+#barra {
+  display: grid;
+  grid-template-columns: 1.6fr 6fr 1.1fr 1.1fr 1.1fr;
+  gap: var(--gap);
+  min-height: 0;
+}
+#previsoes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--gap);
+  min-height: 0;
+}
+#teclado {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-auto-rows: 1fr;
+  gap: var(--gap);
+  min-height: 0;
+}
+
+/* ---------- Alvos (tudo que pode ser escolhido com o olhar) ---------- */
+.alvo {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4vh;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.5vh;
+  background: var(--tecla);
+  border: 0.25vh solid var(--borda);
+  border-radius: var(--raio);
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.08s, background-color 0.15s;
+}
+/* Preenchimento que sobe enquanto ela fixa o olhar */
+.alvo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--p, 0) * 100%);
+  background: var(--encher);
+  pointer-events: none;
+}
+.alvo > * { position: relative; }
+.alvo.mirando {
+  border-color: var(--mira);
+  box-shadow: inset 0 0 0 0.45vh var(--mira);
+}
+.alvo.ativado { transform: scale(0.96); background-color: var(--encher); }
+
+/* Teclas que encostam na borda da tela (marcadas por js/bordas.js). Com o ajuste
+   "puxar para a borda", a letra ou o ícone vai para o lado da borda: o olhar vai mais
+   para o canto, e o rastreador, que perto da borda costuma errar para dentro, acerta
+   a tecla. */
+body.puxar-bordas .alvo.borda-esq { align-items: flex-start; text-align: left; padding-left: var(--puxar-x); }
+body.puxar-bordas .alvo.borda-dir { align-items: flex-end; text-align: right; padding-right: var(--puxar-x); }
+body.puxar-bordas .alvo.borda-topo { justify-content: flex-start; padding-top: var(--puxar-y); }
+body.puxar-bordas .alvo.borda-baixo { justify-content: flex-end; padding-bottom: var(--puxar-y); }
+
+.icone { font-size: calc(4.4vh * var(--fonte-tecla)); line-height: 1; }
+.rotulo { font-size: calc(2.5vh * var(--fonte-tecla)); font-weight: 600; }
+
+.tecla { font-size: calc(6vh * var(--fonte-tecla)); font-weight: 600; }
+.tecla.simbolo { font-size: calc(5.6vh * var(--fonte-tecla)); }
+.tecla.controle { background: var(--controle); font-size: calc(3.3vh * var(--fonte-tecla)); }
+.tecla.espaco { background: var(--espaco); font-size: calc(3.4vh * var(--fonte-tecla)); color: var(--suave); }
+
+.sugestao { background: var(--sugestao); font-size: calc(4.2vh * var(--fonte-tecla)); font-weight: 600; }
+.sugestao.vazia { opacity: 0.35; cursor: default; }
+
+.controle { background: var(--controle); }
+
+.falar { background: var(--falar); color: #fff; border-color: transparent; }
+.falar .icone { font-size: calc(5.4vh * var(--fonte-tecla)); }
+.falar .rotulo { font-size: calc(3.6vh * var(--fonte-tecla)); font-weight: 700; }
+.falar.parar { background: var(--parar); }
+
+/* Tela atual (Teclado, Frases, Já falei) e categoria escolhida */
+.alvo.ativo {
+  background: var(--sugestao);
+  border-color: var(--mira);
+}
+
+.chamar { background: #ea580c; color: #fff; border-color: transparent; }
+
+/* ---------- Frases rápidas e histórico ---------- */
+#frases {
+  grid-row: 2 / 4;
+  display: grid;
+  grid-template-rows: 12vh 1fr;
+  gap: var(--gap);
+  min-height: 0;
+}
+#frasesTopo, #frasesGrade {
+  display: grid;
+  gap: var(--gap);
+  min-height: 0;
+}
+.categoria { background: var(--controle); font-size: calc(3.4vh * var(--fonte-tecla)); font-weight: 600; }
+#frasesTopo.muitas .categoria { font-size: calc(2.8vh * var(--fonte-tecla)); }
+#frasesTopo.demais .categoria { font-size: calc(2.4vh * var(--fonte-tecla)); }
+.frase { padding: 1vh 1.2vw; font-size: calc(3.6vh * var(--fonte-tecla)); font-weight: 600; }
+.frase.longa { font-size: calc(2.9vh * var(--fonte-tecla)); }
+.frase.muito-longa { font-size: calc(2.3vh * var(--fonte-tecla)); }
+.frase.guardar { background: var(--espaco); color: var(--suave); border-style: dashed; }
+.frase.mais { background: var(--controle); font-size: calc(3.2vh * var(--fonte-tecla)); }
+.titulo-painel, .aviso-vazio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--suave);
+  font-size: 2.8vh;
+}
+.aviso-vazio { grid-column: 1 / -1; grid-row: 1 / -1; }
+
+/* ---------- Mensagem ---------- */
+#mensagem {
+  background: var(--tecla);
+  border: 0.25vh solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1vh 1.6vh;
+  overflow: hidden;
+  font-size: calc(5.4vh * var(--fonte-msg) * var(--encolher, 1));
+  line-height: 1.2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#mensagem.vazia #textoMensagem::before {
+  content: "Escreva com o olhar…";
+  color: var(--suave);
+  font-weight: 400;
+}
+#mensagem.falada { color: var(--suave); }
+.cursor {
+  display: inline-block;
+  width: 0.08em;
+  height: 1em;
+  margin-left: 0.04em;
+  vertical-align: -0.15em;
+  background: var(--mira);
+  animation: pisca 1s steps(1) infinite;
+}
+@keyframes pisca { 50% { opacity: 0; } }
+
+/* ---------- Lateral ---------- */
+.status {
+  padding: 0.5vh;
+  font-size: 1.7vh;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--suave);
+}
+.status.alerta { color: var(--aviso); font-weight: 600; }
+
+/* Estado do rastreador de olhos (vem da ponte do olhar) */
+.status-olhar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7vh;
+  padding: 0.4vh;
+  font-size: 1.7vh;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--suave);
+}
+.status-olhar .ponto {
+  flex: none;
+  width: 1.5vh;
+  height: 1.5vh;
+  border-radius: 50%;
+  background: var(--suave);
+}
+.status-olhar.ok .ponto { background: #16a34a; }
+.status-olhar.atencao { color: var(--aviso); font-weight: 600; }
+.status-olhar.atencao .ponto { background: #f59e0b; }
+.status-olhar.erro { color: var(--parar); font-weight: 700; }
+.status-olhar.erro .ponto { background: var(--parar); }
+
+.aviso-olhar {
+  position: fixed;
+  left: 50%;
+  top: 1.5vh;
+  transform: translateX(-50%);
+  z-index: 20;
+  max-width: 72vw;
+  padding: 1.6vh 3vh;
+  border-radius: var(--raio);
+  background: #7f1d1d;
+  color: #fff;
+  font-size: 2.6vh;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 0.6vh 2vh rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.aviso-olhar.atencao { background: #92400e; }
+
+body.pausado #app .alvo:not([data-mesmo-pausado]) { opacity: 0.3; }
+body.pausado #btnPausar,
+#btnConfig.confirmar {
+  background: var(--destaque);
+  color: var(--destaque-texto);
+  border-color: #f59e0b;
+}
+
+/* ---------- Camadas (abertura e ajustes) ---------- */
+.camada {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+}
+.oculto { display: none !important; }
+
+#inicio { align-items: center; justify-content: center; gap: 4vh; text-align: center; }
+#inicio h1 { margin: 0; font-size: 8vh; }
+#inicio .marca { display: flex; align-items: center; gap: 3vh; }
+/* O contorno fino separa o quadrado escuro da logo do fundo no tema escuro. */
+#inicio .marca img { width: 12vh; height: 12vh; border-radius: 22%; box-shadow: 0 0 0 1px var(--borda); }
+#inicio p { max-width: 60vw; margin: 0; font-size: 2.4vh; color: var(--suave); }
+#btnComecar {
+  width: 44vw;
+  height: 28vh;
+  font-size: 6vh;
+  font-weight: 700;
+  color: #fff;
+  background: var(--falar);
+  border-color: transparent;
+}
+
+.config-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5vh 2vw;
+  background: var(--painel);
+  border-bottom: 1px solid var(--borda);
+}
+.config-cabecalho h2 { margin: 0; font-size: 3.4vh; }
+#btnFecharConfig { width: 24vw; height: 10vh; font-size: 3vh; font-weight: 700; flex-direction: row; }
+
+.config-corpo {
+  flex: 1;
+  overflow: auto;
+  padding: 2vh 2vw;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 2vh 2vw;
+  align-content: start;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.config-corpo section {
+  padding: 16px 20px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+.config-corpo section.largo { grid-row: span 2; }
+.config-corpo h3 { margin: 0 0 12px; font-size: 20px; }
+.lista-frases {
+  max-height: 320px;
+  overflow: auto;
+  margin: 10px 0;
+  padding: 0 0 0 28px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--tecla);
+}
+.lista-frases li { padding: 4px 6px; font-size: 16px; border-bottom: 1px solid var(--borda); }
+.lista-frases li:last-child { border-bottom: none; }
+.lista-frases .linha-frase { display: flex; align-items: center; gap: 6px; }
+.lista-frases .linha-frase span { flex: 1; }
+.lista-frases button {
+  min-width: 34px;
+  padding: 4px 8px;
+  font-size: 15px;
+  background: var(--controle);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.lista-frases .vazia { color: var(--suave); list-style: none; margin-left: -20px; }
+.config-corpo h3.espaco-topo { margin-top: 24px; }
+.campo {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 16px;
+}
+.campo.marcar { grid-template-columns: auto 1fr; }
+.campo.marcar input { width: 20px; height: 20px; }
+.campo input[type=text],
+.campo input[type=password],
+.campo select {
+  width: 100%;
+  padding: 8px;
+  font-size: 16px;
+  color: var(--texto);
+  background: var(--tecla);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+.campo output { min-width: 56px; text-align: right; font-variant-numeric: tabular-nums; }
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.botao {
+  padding: 10px 16px;
+  font-size: 16px;
+  background: var(--controle);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.botao.primario { color: #fff; background: var(--mira); border-color: transparent; }
+.nota { margin: 6px 0; font-size: 14px; line-height: 1.4; color: var(--suave); }
+.info { min-height: 1.2em; margin: 6px 0; font-size: 15px; }
+.info.erro { color: var(--aviso); }
+
+/* ---------- Sobre (dentro de Ajustes) ---------- */
+.sobre-topo { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.sobre-topo img { width: 64px; height: 64px; border-radius: 22%; box-shadow: 0 0 0 1px var(--borda); }
+.sobre-topo p { margin: 0; }
+.sobre-nome { font-size: 24px; font-weight: 700; }
+#sobre a { color: var(--mira); }
+.sobre-pix { display: flex; align-items: center; gap: 16px; margin: 10px 0; }
+.sobre-pix img { width: 150px; height: 150px; background: #fff; border: 1px solid var(--borda); border-radius: 8px; }
+.sobre-pix > div { flex: 1; min-width: 0; }
+.campo.sobre-codigo { grid-template-columns: 1fr auto; }
+/* Espaço do Pix enquanto a chave não chega: pequeno e discreto. */
+.reservado {
+  display: inline-block;
+  margin: 6px 0;
+  padding: 6px 14px;
+  font-size: 15px;
+  color: var(--suave);
+  border: 1px dashed currentColor;
+  border-radius: 8px;
+}

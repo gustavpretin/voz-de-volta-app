@@ -1,0 +1,146 @@
+/* Página do Voz de Volta. Cores da Zeliane; sem fonte externa, sem script, sem nada de fora. */
+:root {
+  --tinta: #172447;
+  --papel: #f1f3f7;
+  --ambar: #e19a3c;
+  --azul: #1d4599;
+  --fundo: #f1f3f7;
+  --cartao: #ffffff;
+  --texto: #172447;
+  --suave: #4a5673;
+  --linha: #d6dce8;
+  --link: #1d4599;
+  --aviso: #9a3412;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0d1530;
+    --cartao: #172447;
+    --texto: #f1f3f7;
+    --suave: #b7c0d6;
+    --linha: #2e3d66;
+    --link: #9db8f2;
+    --aviso: #fdba74;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--link); }
+a:focus-visible, .botao:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+
+.largura { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+.estreita { max-width: 760px; }
+main > section { padding: 64px 0; }
+main > section.largura { padding: 64px 22px; }
+.faixa { background: var(--cartao); border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
+
+.pular { position: absolute; left: -999px; top: 0; padding: 10px 16px; background: var(--ambar); color: #172447; z-index: 20; }
+.pular:focus { left: 8px; top: 8px; }
+
+/* Topo */
+.topo { position: sticky; top: 0; z-index: 10; background: var(--fundo); border-bottom: 1px solid var(--linha); }
+.topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+.marca img { display: block; height: 40px; width: auto; }
+.topo nav { display: flex; gap: 4px 18px; flex-wrap: wrap; font-size: 16px; }
+.topo nav a { color: var(--texto); text-decoration: none; padding: 6px 0; }
+.topo nav a:hover { text-decoration: underline; }
+
+/* Abertura: sempre em Tinta, nos dois temas */
+.abre { background: var(--tinta); color: var(--papel); }
+.abre-grade { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; }
+.abre-texto { font-size: 1.2rem; color: #dbe1ee; }
+.abre-nota { font-size: 16px; color: #b7c0d6; }
+.abre-nota a { color: #dbe1ee; }
+.botao {
+  display: inline-block;
+  padding: 16px 28px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #172447;
+  background: var(--ambar);
+  border-radius: 12px;
+  text-decoration: none;
+}
+.botao:hover { background: #ecab52; }
+
+.tela { display: block; border-radius: 10px; border: 1px solid var(--linha); box-shadow: 0 10px 30px rgba(13, 21, 48, .25); }
+.janela { display: block; border-radius: 8px; box-shadow: 0 6px 20px rgba(13, 21, 48, .25); margin: 12px 0; }
+
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
+.lista { margin: 0 0 1em; padding-left: 1.3em; }
+.lista li { margin-bottom: .6em; }
+.nota { font-size: 16px; color: var(--suave); }
+.aviso { margin-top: 24px; padding: 14px 18px; border-left: 5px solid var(--ambar); background: var(--cartao); border-radius: 0 8px 8px 0; }
+.faixa .aviso { background: var(--fundo); }
+
+/* Como funciona */
+.passos-tela { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.passos-tela h3 { margin-top: 16px; }
+
+/* Formas de usar */
+.cartoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+.cartoes article { padding: 20px; background: var(--fundo); border: 1px solid var(--linha); border-radius: 12px; }
+.cartoes article p { margin: 0; }
+.em-breve { border-style: dashed !important; }
+.em-breve h3 span { margin-left: 6px; padding: 2px 10px; font-size: 13px; font-weight: 700; color: #172447; background: var(--ambar); border-radius: 99px; vertical-align: middle; white-space: nowrap; }
+
+/* Instalar */
+.instalar { margin: 28px 0; padding: 0; list-style: none; counter-reset: passo; max-width: 760px; }
+.instalar > li { counter-increment: passo; position: relative; padding: 0 0 28px 62px; }
+.instalar > li::before {
+  content: counter(passo);
+  position: absolute; left: 0; top: -4px;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-weight: 700; color: #f1f3f7; background: var(--azul);
+}
+.aviso-windows { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.janela-azul { padding: 18px; font-size: 15px; line-height: 1.45; color: #fff; background: #005a9e; border-radius: 4px; }
+.janela-azul p { margin: 0 0 10px; }
+.janela-azul p:last-child { margin: 0; }
+.ja-titulo { font-size: 19px; font-weight: 600; }
+.ja-botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ja-botao { padding: 5px 12px; border: 2px solid #fff; white-space: nowrap; }
+.clique { display: inline-grid; place-items: center; width: 28px; height: 28px; font-weight: 700; color: #172447; background: var(--ambar); border-radius: 50%; }
+
+.rolar { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; background: var(--cartao); border: 1px solid var(--linha); }
+th, td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linha); }
+th { background: var(--tinta); color: var(--papel); }
+
+.destaque { padding: 22px; background: var(--fundo); border: 2px solid var(--ambar); border-radius: 12px; }
+.destaque p:last-child { margin: 0; }
+
+.reservado { display: inline-block; padding: 6px 14px; color: #dbe1ee; border: 1px dashed currentColor; border-radius: 8px; }
+
+.rodape { padding: 40px 0; font-size: 16px; color: #dbe1ee; background: var(--tinta); }
+.rodape a { color: #f1f3f7; }
+.rodape img { vertical-align: middle; margin-right: 8px; border-radius: 22%; box-shadow: 0 0 0 1px #2e3d66; }
+.rodape p { margin: 0 0 .6em; }
+
+@media (max-width: 860px) {
+  .abre-grade, .duas, .passos-tela, .aviso-windows { grid-template-columns: 1fr; }
+  .cartoes { grid-template-columns: 1fr 1fr; }
+  main > section, main > section.largura { padding-top: 44px; padding-bottom: 44px; }
+  .topo { position: static; }
+}
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  .cartoes { grid-template-columns: 1fr; }
+  .instalar > li { padding-left: 0; padding-top: 52px; }
+  .botao { display: block; text-align: center; }
+}
